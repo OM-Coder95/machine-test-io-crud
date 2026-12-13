@@ -1,0 +1,35 @@
+<ng-container *ngIf="todoArr.length > 0; else noTodoDate">
+    <div class="card">
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    *ngFor="let todo of todoArr; trackBy : trackById">
+                    <div>
+                        <input type="checkbox" [checked]="todo.isCompleted" (click)="isCompletedState(todo.id, $event)">
+                        <strong class="ml-1">{{todo.todoItem}}</strong>
+                        <span class="badge p-1 ml-1" [ngClass]="({
+                    'badge-success' : todo.isCompleted,
+                    'badge-danger' : !todo.isCompleted
+                })">
+                            {{todo.isCompleted ? 'Completed' : 'In-completed'}}
+                        </span>
+                    </div>
+                    <div>
+                        <button (click)="onTodoEdit(todo)" mat-mini-fab color="accent">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        <button [disabled]="todo.id === editStateId" (click)="onTodoDelete(todo.id)" mat-mini-fab
+                            color="warn" class="ml-1">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</ng-container>
+<ng-template #noTodoDate>
+    <p class="alert alert-danger">
+        No Todo Date Added Yet!
+    </p>
+</ng-template>

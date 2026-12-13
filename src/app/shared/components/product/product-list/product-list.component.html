@@ -1,0 +1,47 @@
+<ng-container *ngIf="productArr.length > 0; else noProductData">
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr class="text-center">
+                            <th>Sr.No.</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Description</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="text-center" *ngFor="let p of productArr; trackBy : trackById; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{p.name}}</td>
+                            <td>{{p.category}}</td>
+                            <td>{{p.price}}</td>
+                            <td>{{p.quantity}}</td>
+                            <td>{{p.description}}</td>
+                            <td>
+                                <button (click)="onProductEdit(p)" mat-mini-fab color="accent">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                            </td>
+                            <td>
+                                <button (click)="onProductDelete(p.id)" mat-mini-fab color="warn">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</ng-container>
+<ng-template #noProductData>
+    <p class="alert alert-warning">
+        Product data Not Added Yet...!
+    </p>
+</ng-template>

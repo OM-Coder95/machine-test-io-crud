@@ -1,0 +1,34 @@
+<div class="card">
+    <div class="card-body">
+        <form #form="ngForm" (ngSubmit)="onStudentAdd()">
+            <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" class="form-control" name="fname" id="fname" ngModel>
+            </div>
+            <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" class="form-control" name="lname" id="lname" ngModel>
+            </div>
+            <div class="form-group">
+                <label for="contact">Contact</label>
+                <input type="text" class="form-control" name="contact" id="contact" ngModel>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="text" class="form-control" name="email" id="email" ngModel>
+            </div>
+            <div class="form-group">
+                <label for="course">Course</label>
+                <select class="form-control" name="course" id="course" ngModel>
+                    <option [ngValue]="c" *ngFor="let c of courseArr">{{c}}</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button *ngIf="!isInEditMode" mat-raised-button color="warn" class="w-100">Add Student</button>
+                <button
+                (click)="onStudentUpdate()"
+                 *ngIf="isInEditMode" mat-raised-button color="primary" class="w-100">Update Student</button>
+            </div>
+        </form>
+    </div>
+</div>

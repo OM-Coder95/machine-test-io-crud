@@ -1,0 +1,47 @@
+<ng-container *ngIf="studentArr.length > 0; else noStudentDate">
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr class="text-center">
+                            <th>Sr.No.</th>
+                            <th>Full Name</th>
+                            <th>Contact</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="text-center" *ngFor="let s of studentArr; let i = index; trackBy : trackById">
+                            <td>{{i + 1}}</td>
+                            <td>{{s.fname}} {{s.lname}}</td>
+                            <td>{{s.contact}}</td>
+                            <td>{{s.email}}</td>
+                            <td>{{s.course}}</td>
+                            <td>
+                                <button (click)="onStudentEdit(s)" mat-mini-fab color="warn">
+                                    <mat-icon>edit</mat-icon>
+                                </button>
+                            </td>
+                            <td>
+                                <button [disabled]="s.id === editStateId" (click)="onStudentDelete(s.id)" mat-mini-fab
+                                    color="accent">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</ng-container>
+<ng-template #noStudentDate>
+    <p class="alert alert-info">
+        No Student Data Added Yet!
+    </p>
+</ng-template>

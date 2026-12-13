@@ -1,0 +1,15 @@
+<div class="container-fluid mb-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="text-center bg-dark p-2 text-white">Post Crud</h3>
+        </div>
+        <div class="col-md-6 offset-md-3">
+            <app-post-form (emitNewPost)="getNewPost($event)" [getEditPostObj]="editPostObj"
+                (emitUpdatedPost)="getUpdatedPost($event)"></app-post-form>
+        </div>
+        <div class="col-md-12">
+            <app-post-list [postArr]="postArr" (emitDeleteId)="getDeleteId($event)" (emitEditPost)="getEditPost($event)"
+                [editStateId]="editStateId"></app-post-list>
+        </div>
+    </div>
+</div>
