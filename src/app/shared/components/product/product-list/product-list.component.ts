@@ -9,6 +9,7 @@ import { Iproduct } from 'src/app/shared/models/products';
 export class ProductListComponent implements OnInit {
 
   @Input() productArr: Array<Iproduct> = [];
+  @Input() editStateId !: string;
 
   @Output() emitDeleteId: EventEmitter<string> = new EventEmitter<string>();
   @Output() emitEditProduct: EventEmitter<Iproduct> = new EventEmitter<Iproduct>();

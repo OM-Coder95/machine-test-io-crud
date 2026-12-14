@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { NgForm } from '@angular/forms';
+import { retry } from 'rxjs';
 import { Ipost } from 'src/app/shared/models/post';
 import { UniqueIdService } from 'src/app/shared/services/unique-id.service';
 
@@ -26,6 +27,9 @@ export class PostFormComponent implements OnInit {
   }
 
   onPostAdd() {
+    if (this.postForm.form.invalid) {
+      return;
+    }
     let newPost = {
       ...this.postForm.form.value, id: this.UniqueIdService.getUniqueId()
     }
@@ -43,12 +47,12 @@ export class PostFormComponent implements OnInit {
   }
 
   onPostUpdate() {
-    if(this.postForm.invalid) {
+    if (this.postForm.invalid) {
       this.postForm.form.markAllAsTouched();
     } else {
       let updateId = this.editId;
       let updatedPost = {
-        ...this.postForm.form.value, id : updateId
+        ...this.postForm.form.value, id: updateId
       }
       this.postForm.form.reset();
       this.isInEditMode = false;

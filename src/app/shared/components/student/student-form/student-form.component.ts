@@ -28,6 +28,9 @@ export class StudentFormComponent implements OnInit {
   }
 
   onStudentAdd() {
+    if(this.studentForm.form.invalid) {
+      return;
+    }
     let newStudent = {
       ...this.studentForm.form.value, id: this.UniqueIdService.getUniqueId()
     }

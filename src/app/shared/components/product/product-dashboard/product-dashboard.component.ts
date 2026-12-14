@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { productArr } from 'src/app/shared/consts/product';
 import { Iproduct } from 'src/app/shared/models/products';
 import { ShowMessageService } from 'src/app/shared/services/show-message.service';
@@ -12,6 +12,7 @@ export class ProductDashboardComponent implements OnInit {
 
   productArr: Array<Iproduct> = productArr;
   sendEditProduct !: Iproduct;
+  @Input() editStateId !: string;
   constructor(private ShowMessageService: ShowMessageService) { }
 
   ngOnInit(): void {
@@ -31,6 +32,7 @@ export class ProductDashboardComponent implements OnInit {
   }
 
   getEditProduct(editProduct: Iproduct) {
+    this.editStateId = editProduct.id;
     this.sendEditProduct = editProduct;
   }
 
@@ -38,6 +40,7 @@ export class ProductDashboardComponent implements OnInit {
     let getIndex = this.productArr.findIndex(p => p.id === updatedProduct.id);
     if (getIndex !== -1) {
       this.productArr[getIndex] = updatedProduct;
+      this.editStateId = '';
       this.ShowMessageService.showSuccessMessage('Product Updated Successfully.');
     }
   }

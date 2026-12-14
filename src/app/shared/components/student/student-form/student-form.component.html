@@ -3,23 +3,23 @@
         <form #form="ngForm" (ngSubmit)="onStudentAdd()">
             <div class="form-group">
                 <label for="fname">First Name</label>
-                <input type="text" class="form-control" name="fname" id="fname" ngModel>
+                <input required type="text" class="form-control" name="fname" id="fname" ngModel>
             </div>
             <div class="form-group">
                 <label for="lname">Last Name</label>
-                <input type="text" class="form-control" name="lname" id="lname" ngModel>
+                <input required type="text" class="form-control" name="lname" id="lname" ngModel>
             </div>
             <div class="form-group">
                 <label for="contact">Contact</label>
-                <input type="text" class="form-control" name="contact" id="contact" ngModel>
+                <input required type="text" class="form-control" name="contact" id="contact" ngModel>
             </div>
             <div class="form-group">
                 <label for="email">Email</label>
-                <input type="text" class="form-control" name="email" id="email" ngModel>
+                <input required type="text" class="form-control" name="email" id="email" ngModel>
             </div>
             <div class="form-group">
                 <label for="course">Course</label>
-                <select class="form-control" name="course" id="course" ngModel>
+                <select required class="form-control" name="course" id="course" ngModel>
                     <option [ngValue]="c" *ngFor="let c of courseArr">{{c}}</option>
                 </select>
             </div>

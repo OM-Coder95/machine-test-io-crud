@@ -27,6 +27,9 @@ export class ProductFormComponent implements OnInit {
   }
 
   onProductAdd() {
+    if(this.productForm.form.invalid) {
+      return;
+    }
     let newProduct = {
       ...this.productForm.form.value, id: this.UniqueIdService.getUniqueId()
     }

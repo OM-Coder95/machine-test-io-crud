@@ -3,11 +3,11 @@
         <form #form="ngForm" (ngSubmit)="onTodoAdd()">
             <div class="form-group">
                 <label for="todoItem">Enter Your Todo</label>
-                <input type="text" class="form-control" name="todoItem" id="todoItem" ngModel>
+                <input required type="text" class="form-control" name="todoItem" id="todoItem" ngModel>
             </div>
             <div class="form-group">
                 <label for="isCompleted">Is Completed</label>
-                <select class="form-control" name="isCompleted" id="isCompleted" ngModel>
+                <select required class="form-control" name="isCompleted" id="isCompleted" ngModel>
                     <option [ngValue]="true">Yes</option>
                     <option [ngValue]="false">No</option>
                 </select>

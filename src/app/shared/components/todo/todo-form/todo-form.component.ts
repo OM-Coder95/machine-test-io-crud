@@ -25,6 +25,9 @@ export class TodoFormComponent implements OnInit {
   }
 
   onTodoAdd() {
+    if (this.todoForm.form.invalid) {
+      return;
+    }
     let newTodo = {
       ...this.todoForm.form.value, id: this.UniqueIdService.getUniqueId()
     }

@@ -29,7 +29,9 @@
                                 </button>
                             </td>
                             <td>
-                                <button (click)="onProductDelete(p.id)" mat-mini-fab color="warn">
+                                <button
+                                [disabled]="p.id === editStateId"
+                                 (click)="onProductDelete(p.id)" mat-mini-fab color="warn">
                                     <mat-icon>delete</mat-icon>
                                 </button>
                             </td>

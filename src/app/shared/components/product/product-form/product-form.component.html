@@ -3,11 +3,11 @@
         <form #form="ngForm" (ngSubmit)="onProductAdd()">
             <div class="form-group">
                 <label for="name">Product Name</label>
-                <input type="text" class="form-control" name="name" id="name" ngModel>
+                <input required type="text" class="form-control" name="name" id="name" ngModel>
             </div>
             <div class="form-group">
                 <label for="category">Category</label>
-                <select class="form-control" name="category" id="category" ngModel>
+                <select required class="form-control" name="category" id="category" ngModel>
                     <option value="Electronics">Electronics</option>
                     <option value="Accessories">Accessories</option>
                 </select>
@@ -17,13 +17,13 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="price">Price</label>
-                            <input type="number" class="form-control" name="price" id="price" ngModel>
+                            <input required type="number" class="form-control" name="price" id="price" ngModel>
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="form-group">Accessories
+                        <div class="form-group">
                             <label for="quantity">Quantity</label>
-                            <input type="number" class="form-control" name="quantity" id="quantity" ngModel>
+                            <input required type="number" class="form-control" name="quantity" id="quantity" ngModel>
                         </div>
                     </div>
                 </div>
@@ -31,7 +31,7 @@
 
             <div class="form-group">
                 <label for="description">Description</label>
-                <textarea class="form-control" rows="3" name="description" id="description" ngModel></textarea>
+                <textarea required class="form-control" rows="3" name="description" id="description" ngModel></textarea>
             </div>
             <div class="form-group">
                 <button *ngIf="!isInEditMode" mat-raised-button color="warn" class="w-100">Add Product</button>

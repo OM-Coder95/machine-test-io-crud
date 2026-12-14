@@ -42,6 +42,7 @@ export class TodoDashboardComponent implements OnInit {
     let getIndex = this.todoArr.findIndex(todo => todo.id === deleteId);
     if (getIndex !== -1) {
       this.todoArr.splice(getIndex, 1);
+      this.ShowMessageService.showSuccessMessage('Todo Deleted Successfully!')
     }
   }
 
